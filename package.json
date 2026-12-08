@@ -1,0 +1,47 @@
+{
+  "name": "github-progress",
+  "displayName": "GitHub Progress",
+  "description": "Today's commits, PRs and reviews for your GitHub accounts, under the file explorer.",
+  "version": "0.1.0",
+  "publisher": "hakimnazry24",
+  "repository": "https://github.com/hakimnazry24/vscode-github-progress",
+  "engines": { "vscode": "^1.90.0" },
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        { "type": "webview", "id": "githubProgress.view", "name": "GitHub Progress" }
+      ]
+    },
+    "commands": [
+      { "command": "githubProgress.refresh", "title": "Refresh", "category": "GitHub Progress", "icon": "$(refresh)" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "githubProgress.refresh", "when": "view == githubProgress.view", "group": "navigation" }
+      ]
+    },
+    "configuration": {
+      "title": "GitHub Progress",
+      "properties": {
+        "githubProgress.accounts": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "description": "GitHub logins to count. Each must be signed in with the GitHub CLI (gh auth login)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "package": "vsce package --no-dependencies --skip-license"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.6.0"
+  }
+}
