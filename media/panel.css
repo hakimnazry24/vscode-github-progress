@@ -2,16 +2,22 @@ body { padding: 6px 14px 12px 20px; font-size: 12px; color: var(--vscode-foregro
 a { color: var(--vscode-textLink-foreground); cursor: pointer; }
 .muted { color: var(--vscode-descriptionForeground); font-size: 11px; }
 .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; color: var(--vscode-descriptionForeground); }
-.totals { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 12px; }
-.big { font-size: 22px; font-weight: 600; line-height: 1; }
-.label { font-size: 11px; color: var(--vscode-descriptionForeground); margin-top: 3px; }
-.accounts { display: grid; grid-template-columns: 1fr auto auto auto; column-gap: 14px; row-gap: 5px; margin-bottom: 12px; }
-.accounts .h { font-size: 11px; color: var(--vscode-disabledForeground); text-align: right; }
-.accounts .n { text-align: right; }
-.name { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.hero-number { font-size: 30px; font-weight: 600; line-height: 1; }
+.active { color: var(--vscode-charts-green); }
+.totals { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 14px; }
+.big { font-size: 15px; font-weight: 600; line-height: 1.1; }
+.label { font-size: 10px; color: var(--vscode-descriptionForeground); }
+.accounts { margin-bottom: 12px; }
+.account { margin-bottom: 9px; }
+.account-top { display: flex; align-items: center; gap: 6px; }
+.name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.account-total { margin-left: auto; font-weight: 600; color: var(--vscode-descriptionForeground); }
+.account-total.active { color: var(--vscode-charts-green); }
+.account-detail { font-size: 11px; color: var(--vscode-descriptionForeground); margin: 2px 0 0 13px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
 .c0 { background: #3794ff; } .c1 { background: #b180d7; } .c2 { background: #4ec9b0; }
-.warn { grid-column: 2 / span 3; text-align: right; font-size: 11px; color: var(--vscode-editorWarning-foreground); }
+.warn { color: var(--vscode-editorWarning-foreground); }
 .week { display: flex; align-items: flex-end; gap: 6px; height: 34px; }
 .bar { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; }
 .fill { width: 100%; border-radius: 2px; background: color-mix(in srgb, var(--vscode-charts-green) 40%, transparent); }

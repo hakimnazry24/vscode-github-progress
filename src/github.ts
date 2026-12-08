@@ -6,10 +6,13 @@ const run = promisify(execFile);
 // One account's numbers for today, plus its contributions for each of the last 7 days.
 export interface AccountStats {
   login: string;
+  contributions: number;
   commits: number;
   prsOpened: number;
   prsMerged: number;
   reviews: number;
+  issues: number;
+  reposCreated: number;
   week: DayCount[];
 }
 
@@ -22,9 +25,14 @@ export interface DayCount {
 // Thrown when the GitHub CLI has no saved sign-in for an account.
 export class SignInError extends Error {}
 
-// PRs and issues you opened, and reviews you gave, since the start of the week, in one request.
+// PRs and issues you opened, reviews you gave and repos you created, since the start of the week, in one request.
 const ACTIVITY_QUERY = `
   query($authored: String!, $reviewed: String!, $login: String!) {
+    viewer {
+      repositories(first: 20, ownerAffiliations: OWNER, isFork: false, orderBy: { field: CREATED_AT, direction: DESC }) {
+        nodes { createdAt }
+      }
+    }
     authored: search(query: $authored, type: ISSUE, first: 100) {
       nodes {
         __typename
@@ -40,6 +48,7 @@ const ACTIVITY_QUERY = `
 // Shape of GitHub's answer to ACTIVITY_QUERY.
 interface ActivityResponse {
   data: {
+    viewer: { repositories: { nodes: { createdAt: string }[] } };
     authored: { nodes: { __typename: string; createdAt: string; mergedAt?: string | null }[] };
     reviewed: { nodes: { reviews: { nodes: { submittedAt: string | null }[] } }[] };
   };
@@ -65,9 +74,10 @@ export async function fetchAccountStats(login: string, now: Date): Promise<Accou
   const reviewDates = activity.data.reviewed.nodes
     .flatMap((pr) => pr.reviews.nodes.map((review) => review.submittedAt))
     .filter((date): date is string => date !== null);
+  const repoDates = activity.data.viewer.repositories.nodes.map((repo) => repo.createdAt);
 
-  // The profile's green square counts commits, opened PRs and issues, and reviews (not merges).
-  const contributionDates = [...commitDates, ...openedDates, ...issueDates, ...reviewDates];
+  // The profile's green square counts commits, opened PRs and issues, reviews and new repos (not merges).
+  const contributionDates = [...commitDates, ...openedDates, ...issueDates, ...reviewDates, ...repoDates];
   const week = Array.from({ length: 7 }, (_, i) => {
     const date = toDayKey(new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + i));
     return { date, count: countOnDay(contributionDates, date) };
@@ -76,10 +86,13 @@ export async function fetchAccountStats(login: string, now: Date): Promise<Accou
   const today = toDayKey(now);
   return {
     login,
+    contributions: countOnDay(contributionDates, today),
     commits: countOnDay(commitDates, today),
     prsOpened: countOnDay(openedDates, today),
     prsMerged: countOnDay(mergedDates, today),
     reviews: countOnDay(reviewDates, today),
+    issues: countOnDay(issueDates, today),
+    reposCreated: countOnDay(repoDates, today),
     week,
   };
 }

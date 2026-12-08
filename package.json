@@ -2,7 +2,7 @@
   "name": "github-progress",
   "displayName": "GitHub Progress",
   "description": "Today's commits, PRs and reviews for your GitHub accounts, under the file explorer.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "hakimnazry24",
   "license": "MIT",
   "repository": "https://github.com/hakimnazry24/vscode-github-progress",
